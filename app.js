@@ -112,6 +112,22 @@ const clients = [
     ]
   },
   {
+    id: 'blyss',
+    client: 'Blyss Constructions',        niche: 'Siding', leads: 61,  spend: 1840, cpl: 30, closed: 5,  revenue: 94000,  roas: 51.1,
+    since: 'Mar 2026', campaigns: 3, paused: 0,
+    syncMins: 9,
+    campaigns_data: [
+      { name: 'Blyss - Lead Gen Primary',  type: 'Lead Gen',    status: 'active', leads: 34, spend: 1020, cpl: 30, roas: '55.3x' },
+      { name: 'Blyss - Retargeting',       type: 'Retargeting', status: 'active', leads: 19, spend: 570,  cpl: 30, roas: '49.1x' },
+      { name: 'Blyss - Lookalike 2%',      type: 'Lookalike',   status: 'active', leads: 8,  spend: 250,  cpl: 31, roas: '38.4x' },
+    ],
+    creatives: [
+      { name: 'Before/After Transformation', emoji: '🎬', ctr: '4.2%', roas: '61.3x', color: '#3B82F6' },
+      { name: 'Free Estimate Hook',          emoji: '📸', ctr: '3.4%', roas: '47.8x', color: '#22C55E' },
+      { name: 'Neighborhood Social Proof',   emoji: '🖼️', ctr: '2.7%', roas: '32.1x', color: '#D97706' },
+    ]
+  },
+  {
     id: 'crestline',
     client: 'Crestline Exteriors',      niche: 'Siding', leads: 28,  spend: 272,  cpl: 40, closed: 1,  revenue: 18000,  roas: 66.2,
     since: 'Apr 2026', campaigns: 1, paused: 1,
@@ -548,6 +564,27 @@ function runLoader() {
   setTimeout(next, 200);
 }
 
+// ── VIDEO AD PLAYER ───────────────────────────────────────────────────────
+function initAdVideos() {
+  document.querySelectorAll('.ad-media-video').forEach(media => {
+    const video   = media.querySelector('video');
+    const overlay = media.querySelector('.ad-play-overlay');
+    if (!video || !overlay) return;
+
+    media.addEventListener('click', () => {
+      if (video.paused) {
+        video.play();
+        overlay.classList.add('playing');
+      } else {
+        video.pause();
+        overlay.classList.remove('playing');
+      }
+    });
+
+    video.addEventListener('ended', () => overlay.classList.remove('playing'));
+  });
+}
+
 // ── INIT ─────────────────────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
   runLoader();
@@ -559,4 +596,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initSidebar();
   initChartTabs();
   setTimeout(initMainChart, 100);
+  initAdVideos();
 });
