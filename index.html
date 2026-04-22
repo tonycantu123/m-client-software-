@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HardHat Pro — Contractor Marketing Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <div class="logo-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 20h20"/>
+              <path d="M4 20V10l8-7 8 7v10"/>
+              <path d="M9 20v-6h6v6"/>
+            </svg>
+          </div>
+          <span class="logo-text">HardHat<span class="logo-accent">Pro</span></span>
+        </div>
+        <button class="sidebar-collapse" id="sidebarToggle" title="Collapse sidebar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 18l-6-6 6-6"/>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-page="dashboard">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"/>
+            <rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/>
+            <rect x="14" y="14" width="7" height="7" rx="1"/>
+          </svg>
+          <span class="nav-label">Dashboard</span>
+        </a>
+        <a href="#" class="nav-item" data-page="clients">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <span class="nav-label">Clients</span>
+        </a>
+        <a href="#" class="nav-item" data-page="messages">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+          <span class="nav-label">Messages</span>
+          <span class="nav-badge">3</span>
+        </a>
+        <a href="#" class="nav-item" data-page="sales">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="1" x2="12" y2="23"/>
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+          </svg>
+          <span class="nav-label">Sales</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-avatar-block">
+          <div class="user-avatar">TC</div>
+          <div class="user-info">
+            <span class="user-name">Tony Cantu</span>
+            <span class="user-role">Agency Owner</span>
+          </div>
+          <div class="online-dot"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      <!-- TOP BAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 class="page-title">Dashboard</h1>
+          <span class="page-subtitle">April 2026 Overview</span>
+        </div>
+        <div class="topbar-right">
+          <div class="date-range-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+              <line x1="16" y1="2" x2="16" y2="6"/>
+              <line x1="8" y1="2" x2="8" y2="6"/>
+              <line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+            Apr 1 – Apr 21, 2026
+          </div>
+          <button class="sync-btn" id="syncBtn">
+            <svg class="sync-icon" id="syncIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 4 23 10 17 10"/>
+              <polyline points="1 20 1 14 7 14"/>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+            </svg>
+            <span id="syncText">Sync All Clients</span>
+          </button>
+          <div class="notification-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+            <span class="notif-count">4</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- DASHBOARD PAGE -->
+      <div class="page active" id="page-dashboard">
+        <!-- METRIC CARDS -->
+        <section class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-header">
+              <span class="metric-label">ACTIVE CLIENTS</span>
+              <div class="metric-icon blue">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                  <circle cx="9" cy="7" r="4"/>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+              </div>
+            </div>
+            <div class="metric-value">8</div>
+            <div class="metric-change positive">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+              +2 this month
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-header">
+              <span class="metric-label">LEADS THIS MONTH</span>
+              <div class="metric-icon green">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                  <circle cx="12" cy="7" r="4"/>
+                </svg>
+              </div>
+            </div>
+            <div class="metric-value">487</div>
+            <div class="metric-change positive">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+              +12% vs last month
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-header">
+              <span class="metric-label">AD SPEND</span>
+              <div class="metric-icon amber">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/>
+                  <line x1="12" y1="8" x2="12" y2="16"/>
+                  <line x1="8" y1="12" x2="16" y2="12"/>
+                </svg>
+              </div>
+            </div>
+            <div class="metric-value">$13,240</div>
+            <div class="metric-change neutral">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              On budget
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-header">
+              <span class="metric-label">REVENUE</span>
+              <div class="metric-icon green">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+                  <polyline points="17 6 23 6 23 12"/>
+                </svg>
+              </div>
+            </div>
+            <div class="metric-value">$74,500</div>
+            <div class="metric-change positive">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+              +18% vs last month
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-header">
+              <span class="metric-label">AVG CPL</span>
+              <div class="metric-icon purple">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                  <line x1="8" y1="21" x2="16" y2="21"/>
+                  <line x1="12" y1="17" x2="12" y2="21"/>
+                </svg>
+              </div>
+            </div>
+            <div class="metric-value">$34</div>
+            <div class="metric-change positive">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+              Down $4 vs last month
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-header">
+              <span class="metric-label">AVG ROAS</span>
+              <div class="metric-icon blue">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="18" y1="20" x2="18" y2="10"/>
+                  <line x1="12" y1="20" x2="12" y2="4"/>
+                  <line x1="6" y1="20" x2="6" y2="14"/>
+                </svg>
+              </div>
+            </div>
+            <div class="metric-value">3.8x</div>
+            <div class="metric-change positive">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+              +0.3x vs last month
+            </div>
+          </div>
+        </section>
+
+        <!-- ALERTS STRIP -->
+        <section class="alerts-section">
+          <div class="alerts-header">
+            <span class="section-label">Recent Alerts</span>
+            <button class="view-all-btn">View All</button>
+          </div>
+          <div class="alerts-list">
+            <div class="alert-item amber">
+              <div class="alert-dot amber-dot"></div>
+              <div class="alert-content">
+                <span class="alert-tag amber-tag">WARNING</span>
+                <span class="alert-text">Ad Account Paused: <strong>Crestline Exteriors</strong> — billing info needs update</span>
+              </div>
+              <span class="alert-time">2d ago</span>
+            </div>
+            <div class="alert-item green">
+              <div class="alert-dot green-dot"></div>
+              <div class="alert-content">
+                <span class="alert-tag green-tag">SUCCESS</span>
+                <span class="alert-text">CPL dropping: <strong>Hardie Home Solutions</strong> — down to $28 this week, strong performance</span>
+              </div>
+              <span class="alert-time">3d ago</span>
+            </div>
+            <div class="alert-item blue">
+              <div class="alert-dot blue-dot"></div>
+              <div class="alert-content">
+                <span class="alert-tag blue-tag">INFO</span>
+                <span class="alert-text">Fresh creatives recommended: <strong>TruBoard Siding</strong> — ads running 3+ weeks, consider rotating</span>
+              </div>
+              <span class="alert-time">8d ago</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- BOTTOM GRID: Pipeline + Table + Alerts Panel -->
+        <div class="dashboard-bottom">
+          <!-- LEFT: Pipeline + Table -->
+          <div class="dashboard-left">
+            <!-- PIPELINE -->
+            <section class="pipeline-section">
+              <div class="section-header">
+                <h2 class="section-title">Client Pipeline</h2>
+                <button class="view-all-btn">Manage</button>
+              </div>
+              <div class="pipeline-columns">
+                <div class="pipeline-col">
+                  <div class="pipeline-col-header">
+                    <span class="pipeline-col-title">Form Submitted</span>
+                    <span class="pipeline-count zero">0</span>
+                  </div>
+                  <div class="pipeline-empty">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.3">
+                      <circle cx="12" cy="12" r="10"/>
+                      <line x1="8" y1="12" x2="16" y2="12"/>
+                    </svg>
+                    <span>No new forms</span>
+                  </div>
+                </div>
+                <div class="pipeline-col">
+                  <div class="pipeline-col-header">
+                    <span class="pipeline-col-title">Call Booked</span>
+                    <span class="pipeline-count blue-count">2</span>
+                  </div>
+                  <div class="pipeline-card">
+                    <div class="pipeline-card-name">Apex Roofing LLC</div>
+                    <div class="pipeline-card-meta">Roofing · Booked Apr 20</div>
+                  </div>
+                  <div class="pipeline-card">
+                    <div class="pipeline-card-name">Keystone Gutters</div>
+                    <div class="pipeline-card-meta">Gutters · Booked Apr 19</div>
+                  </div>
+                </div>
+                <div class="pipeline-col">
+                  <div class="pipeline-col-header">
+                    <span class="pipeline-col-title">Call Completed</span>
+                    <span class="pipeline-count amber-count">1</span>
+                  </div>
+                  <div class="pipeline-card">
+                    <div class="pipeline-card-name">Bridgeway Windows</div>
+                    <div class="pipeline-card-meta">Windows · Apr 18</div>
+                    <span class="pipeline-tag pending">Proposal Sent</span>
+                  </div>
+                </div>
+                <div class="pipeline-col">
+                  <div class="pipeline-col-header">
+                    <span class="pipeline-col-title">Active</span>
+                    <span class="pipeline-count green-count">8</span>
+                  </div>
+                  <div class="pipeline-card active-card">
+                    <div class="pipeline-card-name">Hardie Home Solutions</div>
+                    <div class="pipeline-card-meta">Siding · Since Jan 2026</div>
+                    <span class="pipeline-tag active">Active</span>
+                  </div>
+                  <div class="pipeline-card active-card">
+                    <div class="pipeline-card-name">BlueLine Exteriors</div>
+                    <div class="pipeline-card-meta">Siding · Since Feb 2026</div>
+                    <span class="pipeline-tag active">Active</span>
+                  </div>
+                  <div class="pipeline-more">+6 more clients</div>
+                </div>
+              </div>
+            </section>
+
+            <!-- CLIENT PERFORMANCE TABLE -->
+            <section class="table-section">
+              <div class="section-header">
+                <h2 class="section-title">Client Performance</h2>
+                <div class="table-controls">
+                  <div class="search-box">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                    </svg>
+                    <input type="text" placeholder="Search clients..." id="clientSearch" />
+                  </div>
+                  <button class="view-all-btn">Export CSV</button>
+                </div>
+              </div>
+              <div class="table-wrapper">
+                <table class="perf-table" id="perfTable">
+                  <thead>
+                    <tr>
+                      <th class="sortable" data-col="client">CLIENT <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></th>
+                      <th class="sortable" data-col="niche">NICHE</th>
+                      <th class="sortable" data-col="leads">LEADS <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></th>
+                      <th class="sortable" data-col="spend">SPEND <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></th>
+                      <th class="sortable" data-col="cpl">CPL <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></th>
+                      <th class="sortable" data-col="closed">CLOSED</th>
+                      <th class="sortable" data-col="revenue">REVENUE <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></th>
+                      <th class="sortable active-sort" data-col="roas">ROAS <svg class="sort-asc" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></th>
+                    </tr>
+                  </thead>
+                  <tbody id="tableBody">
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+
+          <!-- RIGHT: Alerts Panel -->
+          <aside class="alerts-panel">
+            <div class="section-header">
+              <h2 class="section-title">Alerts</h2>
+              <span class="alerts-badge">4</span>
+            </div>
+            <div class="alerts-panel-list">
+              <div class="panel-alert">
+                <div class="panel-alert-header">
+                  <span class="panel-tag amber-tag">WARNING</span>
+                  <span class="panel-time">2d ago</span>
+                </div>
+                <p class="panel-alert-title">Ad Account Paused: Crestline Exteriors</p>
+                <p class="panel-alert-desc">Billing info needs update to resume delivery.</p>
+                <button class="panel-action-btn">Take Action →</button>
+              </div>
+              <div class="panel-alert">
+                <div class="panel-alert-header">
+                  <span class="panel-tag green-tag">SUCCESS</span>
+                  <span class="panel-time">3d ago</span>
+                </div>
+                <p class="panel-alert-title">CPL Dropping: Hardie Home Solutions</p>
+                <p class="panel-alert-desc">Cost per lead down to $28 — best performance this quarter.</p>
+                <button class="panel-action-btn">View Report →</button>
+              </div>
+              <div class="panel-alert">
+                <div class="panel-alert-header">
+                  <span class="panel-tag blue-tag">INFO</span>
+                  <span class="panel-time">8d ago</span>
+                </div>
+                <p class="panel-alert-title">Fresh Creatives Recommended: TruBoard Siding</p>
+                <p class="panel-alert-desc">Ads running 3+ weeks. Frequency rising — consider rotating creative.</p>
+                <button class="panel-action-btn">View Creatives →</button>
+              </div>
+              <div class="panel-alert">
+                <div class="panel-alert-header">
+                  <span class="panel-tag amber-tag">WARNING</span>
+                  <span class="panel-time">14d ago</span>
+                </div>
+                <p class="panel-alert-title">Inconsistent Daily Spend: Rivera Siding Co</p>
+                <p class="panel-alert-desc">Daily spend variance high — budget pacing needs review.</p>
+                <button class="panel-action-btn">Review Budget →</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- CLIENTS PAGE -->
+      <div class="page" id="page-clients">
+        <div class="placeholder-page">
+          <div class="placeholder-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <h2>Clients</h2>
+          <p>Manage your 8 active clients, view individual performance, and update billing details.</p>
+          <button class="cta-btn">+ Add New Client</button>
+        </div>
+      </div>
+
+      <!-- MESSAGES PAGE -->
+      <div class="page" id="page-messages">
+        <div class="placeholder-page">
+          <div class="placeholder-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+          </div>
+          <h2>Messages</h2>
+          <p>You have <strong>3 unread messages</strong> from clients. Tap a conversation to continue.</p>
+          <button class="cta-btn">Open Inbox</button>
+        </div>
+      </div>
+
+      <!-- SALES PAGE -->
+      <div class="page" id="page-sales">
+        <div class="placeholder-page">
+          <div class="placeholder-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="1" x2="12" y2="23"/>
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+            </svg>
+          </div>
+          <h2>Sales</h2>
+          <p>Track your pipeline revenue, proposals, and close rates across all active deals.</p>
+          <button class="cta-btn">View Pipeline</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
