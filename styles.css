@@ -305,6 +305,85 @@ html, body { height: 100%; background: var(--bg); color: var(--text); font-famil
 }
 .panel-action-btn:hover { opacity: 0.7; }
 
+/* ── WINNING ADS ─────────────────────────────────── */
+.winning-ads-section {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 18px 20px; margin-bottom: 18px;
+}
+.winning-ads-section .section-header { flex-wrap: nowrap; align-items: center; }
+.winning-ads-section .section-title { white-space: nowrap; }
+.winning-ads-section .section-sub { white-space: nowrap; }
+.winning-badge {
+  font-size: 11.5px; font-weight: 600; color: var(--amber-bright);
+  background: var(--amber-dim); padding: 4px 12px; border-radius: 20px;
+  border: 1px solid rgba(245,158,11,0.2); white-space: nowrap;
+}
+.winning-ads-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+}
+@media (max-width: 900px) { .winning-ads-grid { grid-template-columns: 1fr; } }
+
+.winning-ad-card {
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: var(--radius); overflow: hidden;
+  transition: border-color 0.2s, transform 0.15s;
+}
+.winning-ad-card:hover { border-color: var(--border-light); transform: translateY(-2px); }
+
+.ad-media {
+  position: relative; width: 100%; aspect-ratio: 16/9;
+  background: #0a0d12; overflow: hidden; cursor: pointer;
+}
+.ad-media video, .ad-media img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+}
+.ad-media img { transition: transform 0.3s ease; }
+.winning-ad-card:hover .ad-media img { transform: scale(1.03); }
+
+.ad-play-overlay {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(0,0,0,0.35);
+  transition: background 0.2s;
+}
+.ad-play-overlay.playing { background: rgba(0,0,0,0); pointer-events: none; }
+.ad-play-btn {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: rgba(255,255,255,0.92); color: #0D1117;
+  display: flex; align-items: center; justify-content: center;
+  transition: transform 0.15s, opacity 0.2s;
+  padding-left: 3px;
+}
+.ad-play-overlay.playing .ad-play-btn { opacity: 0; transform: scale(0.8); }
+.ad-play-btn:hover { transform: scale(1.08); }
+
+.ad-type-badge {
+  position: absolute; top: 10px; left: 10px;
+  display: flex; align-items: center; gap: 5px;
+  font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 5px;
+  backdrop-filter: blur(6px);
+}
+.video-badge  { background: rgba(59,130,246,0.85); color: #fff; }
+.image-badge  { background: rgba(139,92,246,0.85);  color: #fff; }
+
+.ad-info { padding: 14px 16px 16px; }
+.ad-header-row { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 12px; gap: 10px; }
+.ad-name { font-size: 13.5px; font-weight: 700; color: var(--text); margin-bottom: 3px; line-height: 1.3; }
+.ad-client { font-size: 11.5px; color: var(--text-muted); }
+.ad-rank {
+  font-size: 13px; font-weight: 800; color: var(--amber-bright);
+  background: var(--amber-dim); width: 28px; height: 28px;
+  border-radius: 7px; display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.ad-stats {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 8px; padding-top: 12px; border-top: 1px solid var(--border);
+}
+.ad-stat { display: flex; flex-direction: column; gap: 3px; }
+.ad-stat-label { font-size: 10px; font-weight: 600; color: var(--text-dim); letter-spacing: 0.4px; text-transform: uppercase; }
+.ad-stat-value { font-size: 14px; font-weight: 700; color: var(--text); }
+
 /* ── TABLE ───────────────────────────────────────── */
 .table-section {
   background: var(--card); border: 1px solid var(--border);
