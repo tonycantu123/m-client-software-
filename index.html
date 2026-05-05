@@ -116,7 +116,7 @@
               <span class="metric-label">ACTIVE CLIENTS</span>
               <div class="metric-icon blue"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
             </div>
-            <div class="metric-value">9</div>
+            <div class="metric-value">11</div>
             <div class="metric-change positive"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>+3 this month</div>
           </div>
           <div class="metric-card">
@@ -370,21 +370,36 @@
 
       <!-- CLIENTS PAGE -->
       <div class="page" id="page-clients">
-        <div class="placeholder-page">
-          <div class="placeholder-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-          <h2>Clients</h2>
-          <p>Manage your 8 active clients, view individual performance, and update billing details.</p>
+        <div class="clients-page-header">
+          <div>
+            <h2 class="section-title">Active Clients</h2>
+            <p class="section-sub">Click any client to view their full performance report</p>
+          </div>
           <button class="cta-btn">+ Add New Client</button>
         </div>
+        <div class="clients-grid" id="clientsGrid"></div>
       </div>
 
       <!-- MESSAGES PAGE -->
       <div class="page" id="page-messages">
-        <div class="placeholder-page">
-          <div class="placeholder-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
-          <h2>Messages</h2>
-          <p>You have <strong>3 unread messages</strong> from clients.</p>
-          <button class="cta-btn">Open Inbox</button>
+        <div class="messages-layout">
+          <aside class="inbox-sidebar">
+            <div class="inbox-header">
+              <h2 class="section-title">Messages</h2>
+              <span class="inbox-total" id="inboxTotal"></span>
+            </div>
+            <div class="inbox-search">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" placeholder="Search conversations..." id="inboxSearch" />
+            </div>
+            <div class="conversation-list" id="conversationList"></div>
+          </aside>
+          <div class="chat-window" id="chatWindow">
+            <div class="chat-empty-state">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <p>Select a conversation</p>
+            </div>
+          </div>
         </div>
       </div>
 

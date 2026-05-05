@@ -128,6 +128,36 @@ const clients = [
     ]
   },
   {
+    id: 'procraft',
+    client: 'ProCraft Siding Co',        niche: 'Siding', leads: 78,  spend: 2150, cpl: 28, closed: 5,  revenue: 86000,  roas: 40.0,
+    since: 'Feb 2026', campaigns: 3, paused: 0,
+    syncMins: 14,
+    campaigns_data: [
+      { name: 'ProCraft - Homeowners',   type: 'Lead Gen',    status: 'active', leads: 44, spend: 1210, cpl: 28, roas: '44.8x' },
+      { name: 'ProCraft - Retarget',     type: 'Retargeting', status: 'active', leads: 24, spend: 660,  cpl: 28, roas: '37.2x' },
+      { name: 'ProCraft - Lookalike',    type: 'Lookalike',   status: 'active', leads: 10, spend: 280,  cpl: 28, roas: '28.6x' },
+    ],
+    creatives: [
+      { name: 'Job Site Walkthrough',    emoji: '🎬', ctr: '3.8%', roas: '46.1x', color: '#3B82F6' },
+      { name: 'Before/After Static',     emoji: '📸', ctr: '3.1%', roas: '38.4x', color: '#22C55E' },
+      { name: 'Guarantee Offer',         emoji: '🖼️', ctr: '2.3%', roas: '26.9x', color: '#D97706' },
+    ]
+  },
+  {
+    id: 'apex',
+    client: 'Apex Home Exteriors',       niche: 'Siding', leads: 44,  spend: 1320, cpl: 30, closed: 3,  revenue: 47000,  roas: 35.6,
+    since: 'Apr 2026', campaigns: 2, paused: 0,
+    syncMins: 26,
+    campaigns_data: [
+      { name: 'Apex - Lead Gen',         type: 'Lead Gen',    status: 'active', leads: 30, spend: 900, cpl: 30, roas: '38.9x' },
+      { name: 'Apex - Retargeting',      type: 'Retargeting', status: 'active', leads: 14, spend: 420, cpl: 30, roas: '28.1x' },
+    ],
+    creatives: [
+      { name: 'Homeowner Testimonial',   emoji: '🎬', ctr: '3.5%', roas: '40.2x', color: '#3B82F6' },
+      { name: 'Spring Promo Static',     emoji: '🖼️', ctr: '2.6%', roas: '29.4x', color: '#8B5CF6' },
+    ]
+  },
+  {
     id: 'crestline',
     client: 'Crestline Exteriors',      niche: 'Siding', leads: 28,  spend: 272,  cpl: 40, closed: 1,  revenue: 18000,  roas: 66.2,
     since: 'Apr 2026', campaigns: 1, paused: 1,
@@ -237,9 +267,11 @@ function initSearch() {
 // ── CLIENT DETAIL ─────────────────────────────────────────────────────────
 let detailChartInstance = null;
 
-function openClientDetail(c) {
+function openClientDetail(c, origin = 'dashboard') {
   showPage('client-detail');
   document.getElementById('pageTitle').textContent = c.client;
+  const backBtn = document.getElementById('backBtn');
+  if (backBtn) backBtn.dataset.origin = origin;
 
   const isActive = c.paused === 0;
   const initials = c.client.split(' ').map(w => w[0]).join('').slice(0,2);
@@ -512,9 +544,11 @@ function initNav() {
   });
 
   document.getElementById('backBtn')?.addEventListener('click', () => {
-    showPage('dashboard');
-    document.getElementById('pageTitle').textContent = 'Dashboard';
-    document.querySelector('.nav-item[data-page="dashboard"]')?.classList.add('active');
+    // return to whichever page opened the detail
+    const origin = document.getElementById('backBtn').dataset.origin || 'dashboard';
+    showPage(origin);
+    document.getElementById('pageTitle').textContent = origin === 'clients' ? 'Clients' : 'Dashboard';
+    document.querySelector(`.nav-item[data-page="${origin}"]`)?.classList.add('active');
   });
 }
 
@@ -539,7 +573,7 @@ function runLoader() {
 
   const steps = [
     { pct: 30,  msg: 'Authenticating with Meta Business Manager...' },
-    { pct: 55,  msg: 'Pulling campaign data for 8 clients...' },
+    { pct: 55,  msg: 'Pulling campaign data for 11 clients...' },
     { pct: 78,  msg: 'Calculating ROAS and CPL metrics...' },
     { pct: 95,  msg: 'Syncing lead counts and spend...' },
     { pct: 100, msg: 'All systems connected ✓' },
@@ -585,6 +619,300 @@ function initAdVideos() {
   });
 }
 
+// ── CLIENT CARD COLORS ────────────────────────────────────────────────────
+const clientColors = {
+  blueline:  'linear-gradient(135deg,#3B82F6,#2563EB)',
+  hardie:    'linear-gradient(135deg,#16A34A,#15803D)',
+  summit:    'linear-gradient(135deg,#8B5CF6,#7C3AED)',
+  rivera:    'linear-gradient(135deg,#D97706,#B45309)',
+  premier:   'linear-gradient(135deg,#0EA5E9,#0284C7)',
+  exterior:  'linear-gradient(135deg,#EC4899,#DB2777)',
+  truboard:  'linear-gradient(135deg,#14B8A6,#0D9488)',
+  blyss:     'linear-gradient(135deg,#F59E0B,#D97706)',
+  procraft:  'linear-gradient(135deg,#6366F1,#4F46E5)',
+  apex:      'linear-gradient(135deg,#22C55E,#16A34A)',
+  crestline: 'linear-gradient(135deg,#DC2626,#B91C1C)',
+};
+
+// ── CLIENTS PAGE ──────────────────────────────────────────────────────────
+function renderClientsGrid() {
+  const grid = document.getElementById('clientsGrid');
+  if (!grid) return;
+
+  grid.innerHTML = clients.map(c => {
+    const initials = c.client.split(' ').map(w => w[0]).join('').slice(0, 2);
+    const bg = clientColors[c.id] || 'linear-gradient(135deg,#3B82F6,#2563EB)';
+    const isActive = c.paused === 0;
+    const statusHtml = isActive
+      ? `<div class="campaign-status status-active"><div class="status-dot"></div><span>Active</span></div>`
+      : `<div class="campaign-status status-paused"><div class="status-dot"></div><span>${c.paused} Paused</span></div>`;
+
+    return `
+      <div class="client-card" data-id="${c.id}">
+        <div class="client-card-top">
+          <div class="client-card-avatar" style="background:${bg}">${initials}</div>
+          <div>
+            <div class="client-card-name">${c.client}</div>
+            <div class="client-card-niche">${c.niche} · Since ${c.since}</div>
+          </div>
+          <div class="client-card-status">${statusHtml}</div>
+        </div>
+        <div class="client-card-stats">
+          <div>
+            <div class="client-card-stat-label">Leads</div>
+            <div class="client-card-stat-value">${c.leads}</div>
+          </div>
+          <div>
+            <div class="client-card-stat-label">CPL</div>
+            <div class="client-card-stat-value">${fmtCurrency(c.cpl)}</div>
+          </div>
+          <div>
+            <div class="client-card-stat-label">ROAS</div>
+            <div class="client-card-stat-value ${roasClass(c.roas)}">${fmtRoas(c.roas)}</div>
+          </div>
+        </div>
+        <div class="client-card-footer">
+          <span class="client-card-since">Revenue: <strong>${fmtCurrency(c.revenue)}</strong></span>
+          <button class="client-card-cta">View Report →</button>
+        </div>
+      </div>`;
+  }).join('');
+
+  grid.querySelectorAll('.client-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const c = clients.find(x => x.id === card.dataset.id);
+      if (c) {
+        // mark clients nav as inactive, open detail
+        openClientDetail(c, 'clients');
+      }
+    });
+  });
+}
+
+// ── CONVERSATIONS DATA ────────────────────────────────────────────────────
+const conversations = [
+  {
+    id: 'mike',
+    name: 'Mike Hardie',
+    company: 'Hardie Home Solutions',
+    initials: 'MH',
+    color: 'linear-gradient(135deg,#16A34A,#15803D)',
+    preview: 'Dude just closed another $22k job 🔥',
+    time: '9:41 AM',
+    unread: true,
+    messages: [
+      { from: 'client', text: "Tony!! Just closed another $22k job from one of your leads 🔥", time: '9:38 AM' },
+      { from: 'agency', text: "LET'S GOOO Mike! That's massive. Which lead was it?", time: '9:39 AM' },
+      { from: 'client', text: "The guy from Elmwood Drive — called him same day, booked the appointment, he signed on the spot. Didn't even shop around", time: '9:40 AM' },
+      { from: 'agency', text: "That's exactly how it should go. Fast follow-up + good leads = easy closes. Your sales process is dialed in.", time: '9:40 AM' },
+      { from: 'client', text: "Seriously the leads have been fire this week. What's our CPL sitting at right now?", time: '9:41 AM' },
+      { from: 'agency', text: "Just pulled it — $28 CPL, 39.4x ROAS for the month. You're the top performer across all my clients right now 💪", time: '9:41 AM' },
+      { from: 'client', text: "Bro. Can we scale the budget? I want to push hard before summer hits", time: '9:42 AM' },
+      { from: 'agency', text: "100% — I'd suggest bumping from $140/day to $200/day. The algorithm is trained well, it won't reset. I'll make the adjustment today if you're good with it", time: '9:43 AM' },
+      { from: 'client', text: "Do it. Let's ride this wave 🚀", time: '9:43 AM' },
+      { from: 'agency', text: "Done. Budget updated. You'll start seeing the volume increase by tomorrow morning. I'll keep an eye on CPL to make sure it stays efficient", time: '9:45 AM' },
+      { from: 'client', text: "You're the man. This has been the best marketing decision I've ever made no cap", time: '9:46 AM' },
+    ]
+  },
+  {
+    id: 'derek',
+    name: 'Derek Blyss',
+    company: 'Blyss Constructions',
+    initials: 'DB',
+    color: 'linear-gradient(135deg,#F59E0B,#D97706)',
+    preview: 'How does Facebook actually know who to show the ads to?',
+    time: 'Yesterday',
+    unread: true,
+    messages: [
+      { from: 'client', text: "Hey Tony, quick question — how does Facebook actually know who to show the ads to? Like are we just picking random people or what lol", time: 'Yesterday 2:11 PM', divider: 'Yesterday' },
+      { from: 'agency', text: "Great question Derek — it's actually way smarter than random. Meta's algorithm looks at hundreds of signals: age, homeownership, income level, zip code, people who've looked at similar services... We also tell it to target homeowners 35-65 in your service area specifically", time: 'Yesterday 2:13 PM' },
+      { from: 'client', text: "Oh okay that makes sense. But like, what makes OUR ad different from another siding company running ads? Why would someone click ours over theirs?", time: 'Yesterday 2:15 PM' },
+      { from: 'agency', text: "That's where the creative and the offer do the heavy lifting. Your before/after video stops the scroll because it's visual proof — people can see the transformation. Most siding ads are just a logo and a phone number. Ours leads with results", time: 'Yesterday 2:16 PM' },
+      { from: 'client', text: "Got it. And what's a pixel? My nephew mentioned that and I had no idea what he was talking about 😅", time: 'Yesterday 2:18 PM' },
+      { from: 'agency', text: "Ha! The pixel is a small piece of code we put on your website. Every time someone visits your site, it fires back to Meta and says 'this person was here.' So when we retarget — meaning we show ads to people who already visited your site — it's the pixel doing that tracking. That's why our retargeting campaign gets the best CPL", time: 'Yesterday 2:20 PM' },
+      { from: 'client', text: "Bro this is way smarter than I thought. I literally just thought Facebook was showing random stuff to random people", time: 'Yesterday 2:21 PM' },
+      { from: 'agency', text: "Most people think that haha. That's the edge — when you understand how the system works, you can use it better than competitors who are just guessing", time: 'Yesterday 2:22 PM' },
+      { from: 'client', text: "Makes total sense. Appreciate you breaking it down man. I feel way more confident in what we're doing now", time: 'Yesterday 2:24 PM' },
+      { from: 'agency', text: "That's the goal. You should always know exactly where your money is going and why. Any other questions, never hesitate to ask 🤝", time: 'Yesterday 2:24 PM' },
+    ]
+  },
+  {
+    id: 'carlos',
+    name: 'Carlos Rivera',
+    company: 'Rivera Siding Co',
+    initials: 'CR',
+    color: 'linear-gradient(135deg,#D97706,#B45309)',
+    preview: 'Just booked my first appointment from one of the leads!!',
+    time: 'Apr 18',
+    unread: false,
+    messages: [
+      { from: 'client', text: "Hey Tony… it's been about 2 weeks and I've only gotten like 3 leads. Starting to get a little nervous man", time: 'Apr 14 10:02 AM', divider: 'April 14' },
+      { from: 'agency', text: "I hear you Carlos, and I appreciate you being straight up with me. 2 weeks in is always the learning phase — Meta's algorithm takes 7-14 days of data before it really optimizes. What we're seeing right now is actually normal, not a red flag", time: 'Apr 14 10:05 AM' },
+      { from: 'client', text: "Okay but I'm still spending like $50/day and I just want to make sure this isn't going to be a waste. I've been burned before by marketing people", time: 'Apr 14 10:07 AM' },
+      { from: 'agency', text: "That's fair, and I don't take that lightly. Here's what I'm seeing in the data right now: your cost per click is actually strong at $1.80, which tells me the traffic quality is there. The leads will come as the algorithm finds the right people. I'm also making a creative adjustment today that should help", time: 'Apr 14 10:09 AM' },
+      { from: 'client', text: "Alright. I trust you. Just keeping it real with you", time: 'Apr 14 10:10 AM' },
+      { from: 'agency', text: "I want you to keep it real. That's how we fix things fast. Give me until end of week and let's see where we land 💪", time: 'Apr 14 10:10 AM' },
+      { from: 'client', text: "UPDATE — just booked my first real appointment from one of the leads!! Guy called me back same day, sounds serious 🙌", time: 'Apr 18 3:44 PM', divider: 'April 18' },
+      { from: 'agency', text: "YES CARLOS!! That's what we've been building toward. How'd the call go?", time: 'Apr 18 3:46 PM' },
+      { from: 'client', text: "He's coming out Tuesday for a quote. Seems like a solid job too, he said his whole house needs new siding. This might actually work 😅", time: 'Apr 18 3:47 PM' },
+      { from: 'agency', text: "It's working. This is just the beginning — the algorithm is trained now, the next 30 days are going to be a different story. Close that Tuesday appointment and let me know how it goes!", time: 'Apr 18 3:48 PM' },
+      { from: 'client', text: "Will do man. Thanks for not giving up on me when I was stressing lol", time: 'Apr 18 3:50 PM' },
+      { from: 'agency', text: "Never. That's what I'm here for 🤝", time: 'Apr 18 3:50 PM' },
+    ]
+  },
+  {
+    id: 'james',
+    name: 'James Premier',
+    company: 'Premier Siding Co',
+    initials: 'JP',
+    color: 'linear-gradient(135deg,#0EA5E9,#0284C7)',
+    preview: 'Morning! Any update on the campaigns this week?',
+    time: 'Apr 17',
+    unread: false,
+    messages: [
+      { from: 'client', text: "Morning Tony! Any update on where the campaigns are sitting this week?", time: 'Apr 17 8:12 AM', divider: 'April 17' },
+      { from: 'agency', text: "Morning James! Strong week — 18 leads so far with a $30 CPL. Retargeting campaign is performing especially well, pulling leads at $26", time: 'Apr 17 8:15 AM' },
+      { from: 'client', text: "Nice. My sales guy texted me this morning saying he loves the quality of these leads. Says they're actually serious people, not tire kickers", time: 'Apr 17 8:17 AM' },
+      { from: 'agency', text: "That's the best signal I can get honestly. When your closer says the quality is good, that tells me our targeting is dialed in. We're reaching actual homeowners who have a real need", time: 'Apr 17 8:18 AM' },
+      { from: 'client', text: "Yeah he closed two last week. Both were siding replacements, not just repairs. Solid ticket sizes", time: 'Apr 17 8:20 AM' },
+      { from: 'agency', text: "That's exactly what we want. Higher job value = better ROAS. You're at 34.3x right now which is well above the benchmark. I'm going to test a new creative angle next week — a 'free inspection' hook — want to see if we can push leads up to 80+ for the month", time: 'Apr 17 8:22 AM' },
+      { from: 'client', text: "Go for it. I trust your judgment. Just keep me posted", time: 'Apr 17 8:23 AM' },
+      { from: 'agency', text: "Will do. I'll have it live by Monday and send you a quick update once it's running 👍", time: 'Apr 17 8:23 AM' },
+    ]
+  },
+  {
+    id: 'alex',
+    name: 'Alex Blueline',
+    company: 'BlueLine Exteriors',
+    initials: 'AB',
+    color: 'linear-gradient(135deg,#3B82F6,#2563EB)',
+    preview: 'We just crossed 100 leads this month 🚀',
+    time: 'Apr 16',
+    unread: false,
+    messages: [
+      { from: 'client', text: "Dude. We just crossed 100 leads this month. 100!! 🚀", time: 'Apr 16 5:02 PM', divider: 'April 16' },
+      { from: 'agency', text: "103 leads at $24 CPL — that is genuinely elite. I pulled the numbers and you're running at 52.4x ROAS. That's the best account I'm managing right now", time: 'Apr 16 5:04 PM' },
+      { from: 'client', text: "The before/after video is an absolute weapon. Every time I check Facebook I see it everywhere", time: 'Apr 16 5:05 PM' },
+      { from: 'agency', text: "It's the best performing creative across ALL my clients, not just yours. That video is why your CPL is $24 while the industry average is closer to $50-60. The transformation hook is too real to scroll past", time: 'Apr 16 5:07 PM' },
+      { from: 'client', text: "What do we do from here? I want to keep this momentum", time: 'Apr 16 5:08 PM' },
+      { from: 'agency', text: "Two things: 1) Let's get 2-3 new creatives shot so we have fresh ads rotating before frequency gets too high. 2) I want to test a new audience — homeowners in the neighboring counties. Your current CPL has room to scale without dropping efficiency", time: 'Apr 16 5:10 PM' },
+      { from: 'client', text: "Let's do it. I can get footage next week when we start a new job", time: 'Apr 16 5:11 PM' },
+      { from: 'agency', text: "Perfect. Film the before, the process, and the after — even just on your phone. I'll turn it into a winning ad. That's literally all it takes", time: 'Apr 16 5:12 PM' },
+      { from: 'client', text: "On it. Appreciate everything Tony, this has been unreal", time: 'Apr 16 5:13 PM' },
+      { from: 'agency', text: "You put in the work, man. I just point the ads at the right people. 🤝", time: 'Apr 16 5:13 PM' },
+    ]
+  },
+];
+
+let activeConvoId = null;
+
+// ── RENDER INBOX ──────────────────────────────────────────────────────────
+function renderInbox(filter = '') {
+  const list = document.getElementById('conversationList');
+  const total = document.getElementById('inboxTotal');
+  if (!list) return;
+
+  const filtered = filter
+    ? conversations.filter(c => c.name.toLowerCase().includes(filter) || c.company.toLowerCase().includes(filter))
+    : conversations;
+
+  if (total) total.textContent = `${conversations.filter(c => c.unread).length} unread`;
+
+  list.innerHTML = filtered.map(c => `
+    <div class="convo-item ${c.id === activeConvoId ? 'active' : ''}" data-id="${c.id}">
+      <div class="convo-avatar" style="background:${c.color}">${c.initials}</div>
+      <div class="convo-body">
+        <div class="convo-top">
+          <span class="convo-name">${c.name}</span>
+          <span class="convo-time">${c.time}</span>
+        </div>
+        <div class="convo-preview">${c.preview}</div>
+      </div>
+      ${c.unread ? '<div class="convo-unread"></div>' : ''}
+    </div>`).join('');
+
+  list.querySelectorAll('.convo-item').forEach(item => {
+    item.addEventListener('click', () => {
+      const convo = conversations.find(c => c.id === item.dataset.id);
+      if (convo) openChat(convo);
+    });
+  });
+}
+
+function openChat(convo) {
+  activeConvoId = convo.id;
+  convo.unread = false;
+  renderInbox();
+
+  const win = document.getElementById('chatWindow');
+  if (!win) return;
+
+  let lastDivider = '';
+  const messagesHtml = convo.messages.map(m => {
+    let dividerHtml = '';
+    if (m.divider && m.divider !== lastDivider) {
+      lastDivider = m.divider;
+      dividerHtml = `<div class="chat-date-divider">${m.divider}</div>`;
+    }
+    const isAgency = m.from === 'agency';
+    const avatarBg = isAgency
+      ? 'linear-gradient(135deg,#3B82F6,#8B5CF6)'
+      : convo.color;
+    const avatarText = isAgency ? 'TC' : convo.initials;
+
+    return `${dividerHtml}
+      <div class="msg-row from-${m.from}">
+        <div class="msg-bubble-avatar" style="background:${avatarBg}">${avatarText}</div>
+        <div class="msg-content">
+          <div class="msg-bubble">${m.text}</div>
+          <div class="msg-time">${m.time}</div>
+        </div>
+      </div>`;
+  }).join('');
+
+  win.innerHTML = `
+    <div class="chat-topbar">
+      <div class="chat-topbar-avatar" style="background:${convo.color}">${convo.initials}</div>
+      <div>
+        <div class="chat-topbar-name">${convo.name}</div>
+        <div class="chat-topbar-meta">${convo.company}</div>
+      </div>
+      <div class="chat-online"><div class="chat-online-dot"></div> Active now</div>
+    </div>
+    <div class="chat-messages" id="chatMessages">${messagesHtml}</div>
+    <div class="chat-input-bar">
+      <input class="chat-input" type="text" placeholder="Reply to ${convo.name}..." />
+      <button class="chat-send-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </div>`;
+
+  // scroll to bottom
+  const msgEl = document.getElementById('chatMessages');
+  if (msgEl) setTimeout(() => { msgEl.scrollTop = msgEl.scrollHeight; }, 50);
+
+  // send message handler
+  const input = win.querySelector('.chat-input');
+  const sendBtn = win.querySelector('.chat-send-btn');
+  const doSend = () => {
+    const text = input.value.trim();
+    if (!text) return;
+    const now = new Date();
+    const t = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+    convo.messages.push({ from: 'agency', text, time: t });
+    input.value = '';
+    openChat(convo);
+  };
+  sendBtn.addEventListener('click', doSend);
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') doSend(); });
+}
+
+function initMessages() {
+  renderInbox();
+  const search = document.getElementById('inboxSearch');
+  if (search) search.addEventListener('input', e => renderInbox(e.target.value));
+}
+
 // ── INIT ─────────────────────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
   runLoader();
@@ -597,4 +925,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initChartTabs();
   setTimeout(initMainChart, 100);
   initAdVideos();
+  renderClientsGrid();
+  initMessages();
 });
